@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Programs{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title reveal">Our Fitness Programs</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="weight loss">Weight Loss</button>
+        <button class="filter-btn" data-filter="muscle building">Muscle Building</button>
+        <button class="filter-btn" data-filter="yoga">Yoga</button>
+    </div>
+
+    <div class="grid-3" id="programs-grid">
+        {% for program in programs %}
+        <div class="program-card glass-card reveal" data-category="{{ program.category.lower() }}">
+            <img src="{{ program.image_url }}" alt="{{ program.name }}">
+            <div class="program-content">
+                <span class="category">{{ program.category }}</span>
+                <h3>{{ program.name }}</h3>
+                <p>{{ program.description }}</p>
+                <p><strong>Duration:</strong> {{ program.duration }}</p>
+                {% if session.user_id %}
+                <form action="{{ url_for('join_program') }}" method="POST" class="join-form">
+                    <input type="hidden" name="program_id" value="{{ program.id }}">
+                    <button type="submit" class="neon-button">Join Program</button>
+                </form>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="neon-button">Login to Join</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

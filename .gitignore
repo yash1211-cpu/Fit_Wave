@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+*.log
+
+# Flask
+instance/
+*.db
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secret config (optional - but don't commit passwords)
+# config.py  # UNCOMMENT THIS IF YOU DON'T WANT TO SHARE YOUR DB PASSWORD

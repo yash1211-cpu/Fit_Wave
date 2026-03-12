@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title reveal">Admin Dashboard</h2>
+    <div class="grid-4" style="margin-bottom: 2rem;">
+        <div class="glass-card reveal" style="text-align: center;">
+            <h3>Users</h3>
+            <p style="font-size: 2rem;">{{ users_count }}</p>
+            <a href="{{ url_for('admin_users') }}" class="neon-button">Manage</a>
+        </div>
+        <div class="glass-card reveal" style="text-align: center;">
+            <h3>Programs</h3>
+            <p style="font-size: 2rem;">{{ programs_count }}</p>
+            <a href="{{ url_for('admin_programs') }}" class="neon-button">Manage</a>
+        </div>
+        <div class="glass-card reveal" style="text-align: center;">
+            <h3>Trainers</h3>
+            <p style="font-size: 2rem;">{{ trainers_count }}</p>
+            <a href="{{ url_for('admin_trainers') }}" class="neon-button">Manage</a>
+        </div>
+        <div class="glass-card reveal" style="text-align: center;">
+            <h3>Messages</h3>
+            <p style="font-size: 2rem;">{{ messages_count }}</p>
+            <a href="{{ url_for('admin_messages') }}" class="neon-button">View</a>
+        </div>
+    </div>
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="glass-card reveal">
+            <h3>Quick Actions</h3>
+            <ul style="list-style: none;">
+                <li><a href="{{ url_for('admin_program_add') }}" class="neon-button" style="margin-bottom: 0.5rem; display: inline-block;">Add Program</a></li>
+                <li><a href="{{ url_for('admin_trainer_add') }}" class="neon-button" style="margin-bottom: 0.5rem; display: inline-block;">Add Trainer</a></li>
+                <li><a href="{{ url_for('admin_pricing_add') }}" class="neon-button" style="margin-bottom: 0.5rem; display: inline-block;">Add Pricing Plan</a></li>
+                <li><a href="{{ url_for('admin_blog_add') }}" class="neon-button" style="margin-bottom: 0.5rem; display: inline-block;">Add Blog Post</a></li>
+            </ul>
+        </div>
+        <div class="glass-card reveal">
+            <h3>Recent Activity</h3>
+            <p>Placeholder for recent actions.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

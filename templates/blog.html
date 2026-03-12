@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Blog{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title reveal">Latest from Our Blog</h2>
+    <div class="grid-3">
+        {% for post in posts %}
+        <div class="blog-card glass-card reveal">
+            <img src="{{ post.image_url }}" alt="{{ post.title }}">
+            <div class="blog-content">
+                <h3>{{ post.title }}</h3>
+                <p><small>By {{ post.author }} on {{ post.created_at.strftime('%B %d, %Y') }}</small></p>
+                <p>{{ post.content[:150] }}...</p>
+                <br>
+                <a href="#" class="neon-button">Read More</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

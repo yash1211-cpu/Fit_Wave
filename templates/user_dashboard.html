@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title reveal">Welcome, {{ user.username }}!</h2>
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <!-- Profile Info -->
+        <div class="glass-card reveal">
+            <h3>Your Profile</h3>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Member since:</strong> {{ user.created_at.strftime('%B %d, %Y') }}</p>
+            <br>
+            <a href="{{ url_for('edit_profile') }}" class="neon-button" style="margin-right: 1rem;">Edit Profile</a>
+            <form action="{{ url_for('delete_account') }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure? This cannot be undone.');">
+                <button type="submit" class="neon-button" style="background: transparent; border-color: #ff4444; color: #ff4444;">Delete Account</button>
+            </form>
+        </div>
+
+        <!-- Joined Programs -->
+        <div class="glass-card reveal">
+            <h3>Programs You've Joined</h3>
+            {% if joined_programs %}
+                <ul style="list-style: none;">
+                {% for program in joined_programs %}
+                    <li style="margin-bottom: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 5px;">
+                        <strong>{{ program.name }}</strong> ({{ program.category }})<br>
+                        <small>Duration: {{ program.duration }}</small>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>You haven't joined any programs yet. <a href="{{ url_for('programs') }}" style="color: var(--primary-red);">Browse programs</a></p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

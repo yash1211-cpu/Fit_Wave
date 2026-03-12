@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Add Program{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title reveal">Add New Program</h2>
+    <div class="form-container glass-card reveal">
+        <form method="POST" action="{{ url_for('admin_program_add') }}">
+            <div class="form-group">
+                <label for="name">Program Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="Weight Loss">Weight Loss</option>
+                    <option value="Muscle Building">Muscle Building</option>
+                    <option value="Yoga">Yoga</option>
+                    <option value="Cardio">Cardio</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="duration">Duration</label>
+                <input type="text" id="duration" name="duration" placeholder="e.g., 4 weeks" required>
+            </div>
+            <div class="form-group">
+                <label for="image_url">Image URL</label>
+                <input type="url" id="image_url" name="image_url" placeholder="https://example.com/image.jpg" required>
+            </div>
+            <button type="submit" class="neon-button">Add Program</button>
+            <a href="{{ url_for('admin_programs') }}" class="neon-button" style="background: transparent;">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Trainers{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title reveal">Meet Our Trainers</h2>
+    <div class="grid-3">
+        {% for trainer in trainers %}
+        <div class="trainer-card glass-card reveal">
+            <img src="{{ trainer.image_url }}" alt="{{ trainer.name }}">
+            <br>
+            <div class="trainer-content">
+                <h3>{{ trainer.name }}</h3>
+                <p class="category">{{ trainer.specialty }}</p>
+                <p>{{ trainer.bio }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

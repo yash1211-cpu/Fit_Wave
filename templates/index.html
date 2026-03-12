@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="reveal">Welcome to FitWave</h1>
+        <p class="reveal">Transform your body and mind with our expert trainers and programs.</p>
+        <a href="{{ url_for('programs') }}" class="cta-button reveal">Explore Programs</a>
+    </div>
+</section>
+
+<!-- Features / Programs Preview -->
+<section class="section">
+    <h2 class="section-title reveal">Popular Programs</h2>
+    <div class="grid-3">
+        {% for program in programs %}
+        <div class="program-card glass-card reveal">
+            <img src="{{ program.image_url }}" alt="{{ program.name }}">
+            <div class="program-content">
+                <span class="category">{{ program.category }}</span>
+                <h3>{{ program.name }}</h3>
+                <p>{{ program.description[:100] }}...</p>
+                <p><strong>Duration:</strong> {{ program.duration }}</p>
+                <br>
+                <a href="{{ url_for('programs') }}" class="neon-button">Learn More</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- BMI Calculator -->
+<section class="section">
+    <h2 class="section-title reveal">BMI Calculator</h2>
+    <div class="bmi-calculator glass-card reveal">
+        <div class="form-group">
+            <label for="height">Height (cm)</label>
+            <input type="number" id="height" placeholder="170">
+        </div>
+        <div class="form-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" placeholder="70">
+        </div>
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <div id="bmi-result"></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/bmi.js') }}"></script>
+{% endblock %}
