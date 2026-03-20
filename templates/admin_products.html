@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Products{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title reveal">Manage Products</h2>
+    <a href="{{ url_for('admin_product_add') }}" class="neon-button" style="margin-bottom: 2rem;">+ Add New Product</a>
+    <div class="table-responsive">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: var(--primary-red);">
+                    <th style="padding: 1rem;">ID</th>
+                    <th style="padding: 1rem;">Name</th>
+                    <th style="padding: 1rem;">Category</th>
+                    <th style="padding: 1rem;">Price</th>
+                    <th style="padding: 1rem;">Stock</th>
+                    <th style="padding: 1rem;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr style="border-bottom: 1px solid var(--glass-border);">
+                    <td style="padding: 1rem;">{{ product.id }}</td>
+                    <td style="padding: 1rem;">{{ product.name }}</td>
+                    <td style="padding: 1rem;">{{ product.category }}</td>
+                    <td style="padding: 1rem;">${{ "%.2f"|format(product.price) }}</td>
+                    <td style="padding: 1rem;">{{ product.stock }}</td>
+                    <td style="padding: 1rem;">
+                        <a href="{{ url_for('admin_product_edit', id=product.id) }}" class="neon-button" style="padding: 0.3rem 1rem;">Edit</a>
+                        <form action="{{ url_for('admin_product_delete', id=product.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Delete this product?');">
+                            <button type="submit" class="neon-button" style="padding: 0.3rem 1rem; background: transparent;">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

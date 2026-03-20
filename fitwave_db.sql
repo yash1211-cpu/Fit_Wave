@@ -104,3 +104,47 @@ INSERT INTO blog (title, content, author, image_url) VALUES
 ('The Benefits of Cardio', 'Consectetur adipiscing elit...', 'Admin', 'https://media.istockphoto.com/id/1382159894/photo/medical-care-healthcare-donation-doctor-hand-heart.jpg?s=612x612&w=0&k=20&c=vqsOqnxjETCUNIdOEjfIdoeJz_IDpnAAGUWSBfWWjLU=');
 
 INSERT INTO newsletter (email) VALUES ('test@example.com');
+
+-- Products table (supplements & equipment)
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(200) NOT NULL,
+    description TEXT,
+    price DECIMAL(10,2) NOT NULL,
+    category ENUM('supplement','equipment') NOT NULL,
+    image_url VARCHAR(255),
+    stock INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Orders table
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    total_amount DECIMAL(10,2) NOT NULL,
+    status ENUM('pending','paid','shipped','delivered','cancelled') DEFAULT 'pending',
+    payment_method VARCHAR(50),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Order items (can hold both products and memberships)
+CREATE TABLE order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    product_id INT NULL,                     -- NULL for membership purchases
+    membership_plan_name VARCHAR(100) NULL,  -- filled only for memberships
+    membership_price DECIMAL(10,2) NULL,     -- price at purchase time
+    quantity INT NOT NULL DEFAULT 1,
+    price DECIMAL(10,2) NOT NULL,            -- line total (quantity * unit price)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
+);
+
+-- Sample products
+INSERT INTO products (name, description, price, category, image_url, stock) VALUES
+('Whey Protein Powder', 'Premium whey protein for muscle recovery.', 49.99, 'supplement', 'https://images.pexels.com/photos/5236668/pexels-photo-5236668.jpeg', 50),
+('Creatine Monohydrate', 'Increase strength and power.', 29.99, 'supplement', 'https://placehold.co/400x400/1a1a1a/ff4444?text=Creatine', 30),
+('Yoga Mat', 'Non-slip mat for yoga and workouts.', 19.99, 'equipment', 'https://placehold.co/400x400/1a1a1a/ff4444?text=Yoga+Mat', 100),
+('Adjustable Dumbbells', 'Space-saving weight set.', 199.99, 'equipment', 'https://placehold.co/400x400/1a1a1a/ff4444?text=Dumbbells', 10);

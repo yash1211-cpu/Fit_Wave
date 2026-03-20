@@ -21,5 +21,5 @@ instance/
 .DS_Store
 Thumbs.db
 
-# Secret config (optional - but don't commit passwords)
+Secret config (optional - but don't commit passwords)
 # config.py  # UNCOMMENT THIS IF YOU DON'T WANT TO SHARE YOUR DB PASSWORD

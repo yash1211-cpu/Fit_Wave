@@ -13,36 +13,61 @@
         <div class="loader"></div>
     </div>
 
-    <!-- Sticky Navbar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="{{ url_for('index') }}" class="logo">FitWave</a>
-            <div class="nav-links">
-                <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>Home</a>
-                <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a>
-                <a href="{{ url_for('programs') }}" {% if request.endpoint == 'programs' %}class="active"{% endif %}>Programs</a>
-                <a href="{{ url_for('trainers') }}" {% if request.endpoint == 'trainers' %}class="active"{% endif %}>Trainers</a>
-                <a href="{{ url_for('pricing') }}" {% if request.endpoint == 'pricing' %}class="active"{% endif %}>Premium</a>
-                <a href="{{ url_for('blog') }}" {% if request.endpoint == 'blog' %}class="active"{% endif %}>Blog</a>
-                <a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active"{% endif %}>Contact</a>
-                {% if session.user_id %}
-                    <a href="{{ url_for('user_dashboard') }}" {% if request.endpoint == 'user_dashboard' %}class="active"{% endif %}>Dashboard</a>
-                    {% if session.role == 'admin' %}
-                        <a href="{{ url_for('admin_dashboard') }}" {% if request.endpoint == 'admin_dashboard' %}class="active"{% endif %}>Admin</a>
-                    {% endif %}
-                    <a href="{{ url_for('logout') }}">Logout</a>
-                {% else %}
-                    <a href="{{ url_for('login') }}" {% if request.endpoint == 'login' %}class="active"{% endif %}>Login</a>
-                    <a href="{{ url_for('register') }}" {% if request.endpoint == 'register' %}class="active"{% endif %}>Register</a>
-                {% endif %}
-            </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+   <!-- Sticky Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+
+        <!-- LOGO (LEFT) -->
+        <a href="{{ url_for('index') }}" class="logo">FitWave</a>
+
+        <!-- CENTER LINKS -->
+        <div class="nav-center">
+            <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>Home</a>
+            <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a>
+            <a href="{{ url_for('programs') }}" {% if request.endpoint == 'programs' %}class="active"{% endif %}>Programs</a>
+            <a href="{{ url_for('trainers') }}" {% if request.endpoint == 'trainers' %}class="active"{% endif %}>Trainers</a>
+            <a href="{{ url_for('pricing') }}" {% if request.endpoint == 'pricing' %}class="active"{% endif %}>Premium</a>
+            <!-- NEW SHOP LINK -->
+            <a href="{{ url_for('shop') }}" {% if request.endpoint == 'shop' %}class="active"{% endif %}>Shop</a>
+            <a href="{{ url_for('blog') }}" {% if request.endpoint == 'blog' %}class="active"{% endif %}>Blog</a>
+            <a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active"{% endif %}>Contact</a>
         </div>
-    </nav>
+
+        <!-- RIGHT SIDE (AUTH + CART) -->
+        <div class="nav-right">
+            {% if session.user_id %}
+                <a href="{{ url_for('user_dashboard') }}" {% if request.endpoint == 'user_dashboard' %}class="active"{% endif %}>Dashboard</a>
+
+                {% if session.role == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}" {% if request.endpoint == 'admin_dashboard' %}class="active"{% endif %}>Admin</a>
+                {% endif %}
+
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="login-btn {% if request.endpoint == 'login' %}active{% endif %}">Login</a>
+                <a href="{{ url_for('register') }}" class="register-btn {% if request.endpoint == 'register' %}active{% endif %}">Register</a>
+            {% endif %}
+
+            <!-- NEW CART ICON (always visible when logged in) -->
+            {% if session.user_id %}
+            <a href="{{ url_for('view_cart') }}" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                {% if session.cart %}
+                    <span class="cart-count">{{ session.cart|length }}</span>
+                {% endif %}
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+</nav>
 
     <!-- Flash Messages -->
     <div class="section" style="padding-top: 1rem;">
@@ -77,6 +102,7 @@
                 <p><a href="{{ url_for('trainers') }}">Trainers</a></p>
                 <p><a href="{{ url_for('pricing') }}">Pricing</a></p>
                 <p><a href="{{ url_for('blog') }}">Blog</a></p>
+                <p><a href="{{ url_for('shop') }}">Shop</a></p>
             </div>
             <div class="footer-section">
                 <h3>Contact</h3>

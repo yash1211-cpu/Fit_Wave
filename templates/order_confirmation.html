@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmation{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="order-confirmation">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: #00ff00;"></i>
+        <h2 class="section-title">Thank You for Your Order!</h2>
+        <p>Your order #{{ order.id }} has been placed successfully.</p>
+        <div class="order-details">
+            <h3>Order Details</h3>
+            <p><strong>Date:</strong> {{ order.order_date.strftime('%B %d, %Y %H:%M') }}</p>
+            <p><strong>Total:</strong> ${{ "%.2f"|format(order.total_amount) }}</p>
+            <p><strong>Status:</strong> {{ order.status|capitalize }}</p>
+            <h4>Items:</h4>
+            <ul style="list-style: none;">
+                {% for item in items %}
+                <li>
+                    {% if item.product_id %}
+                        Product ID: {{ item.product_id }} (x{{ item.quantity }}) - ${{ "%.2f"|format(item.price) }}
+                    {% else %}
+                        Membership: {{ item.membership_plan_name }} - ${{ "%.2f"|format(item.price) }}
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <a href="{{ url_for('shop') }}" class="neon-button">Continue Shopping</a>
+    </div>
+</section>
+{% endblock %}

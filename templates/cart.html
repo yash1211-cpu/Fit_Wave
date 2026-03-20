@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title reveal">Your Cart</h2>
+    {% if cart %}
+    <form action="{{ url_for('update_cart') }}" method="POST">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                <tr>
+                    <td>
+                        <strong>{{ item.name if item.type == 'product' else item.plan_name }}</strong>
+                        {% if item.type == 'membership' %}<br><small>Membership</small>{% endif %}
+                    </td>
+                    <td>${{ "%.2f"|format(item.price) }}</td>
+                    <td>
+                        {% if item.type == 'product' %}
+                            <input type="number" name="quantity_{{ item.product_id }}" value="{{ item.quantity }}" min="1">
+                        {% else %}
+                            <input type="number" name="quantity_{{ item.plan_id }}" value="{{ item.quantity }}" min="1">
+                        {% endif %}
+                    </td>
+                    <td>${{ "%.2f"|format(item.price * item.quantity) }}</td>
+                    <td>
+                        <form action="{{ url_for('remove_from_cart', id=item.product_id if item.type == 'product' else item.plan_id) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="neon-button" style="padding: 0.3rem 1rem;">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="cart-total">
+            <strong>Total: ${{ "%.2f"|format(total) }}</strong>
+        </div>
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+            <button type="submit" class="neon-button">Update Cart</button>
+            <a href="{{ url_for('checkout') }}" class="neon-button">Proceed to Checkout</a>
+        </div>
+    </form>
+    {% else %}
+    <p style="text-align: center;">Your cart is empty. <a href="{{ url_for('shop') }}">Continue shopping</a>.</p>
+    {% endif %}
+</section>
+{% endblock %}

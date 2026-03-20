@@ -13,7 +13,10 @@
                 <p style="font-size: 2rem; color: var(--primary-red);">${{ plan.price }}/mo</p>
                 <p>{{ plan.features|replace(',', '<br>')|safe }}</p>
                 <br>
-                <a href="{{ url_for('contact') }}" class="neon-button">Get Started</a>
+                <!-- CHANGED: from <a href="{{ url_for('contact') }}" class="neon-button">Get Started</a> -->
+                <form action="{{ url_for('buy_membership', id=plan.id) }}" method="POST">
+                    <button type="submit" class="neon-button">Buy Now</button>
+                </form>
             </div>
         </div>
         {% endfor %}
